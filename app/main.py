@@ -29,10 +29,10 @@ config.k1 = get_positive_float("Enter k1 with units of loss in dB/m/sqrt(GHz) (e
 config.k2 = get_positive_float("Enter k2 with units of loss in dB/m/GHz (e.g., 1.23): ")
 loss = (config.k1 * np.sqrt(np.abs(freq)) + config.k2 * np.abs(freq)) * config.load_distance/100
 config.alpha = -loss/(config.load_distance/100)/8.6859  #This is the real portion of the line's propagation constant in Nepers/m.
-#config.alpha_windowed=tukey(config.alpha.size, alpha=1-1/freq_multiplier)*config.alpha
-#config.beta=-2*np.pi*np.imag(hilbert(config.alpha_windowed))
-#Econfig.velocity=2*np.pi*freq*1e9/config.beta
-#c=3e8
+config.alpha_windowed=tukey(config.alpha.size, alpha=1-1/freq_multiplier)*config.alpha
+config.beta=-2*np.pi*np.imag(hilbert(config.alpha_windowed))
+config.velocity=2*np.pi*freq*1e9/config.beta
+c=3e8
 
 
 freq_mask = (freq >= 0) & (freq <= config.stop_freq)  # boolean mask
@@ -43,33 +43,33 @@ plt.title("Loss vs Frequency")
 plt.grid(True)
 plt.show()
 
-#freq_mask = (np.abs(freq) <= config.stop_freq)  # boolean mask
-#plt.plot(freq[freq_mask], config.alpha[freq_mask], marker='o')  # Use markers to see points
-#plt.xlabel("Frequency (GHz)")
-#plt.ylabel("alpha (Np/m)")
-#plt.title("alpha vs Frequency")
-#plt.grid(True)
-#plt.show()
+freq_mask = (np.abs(freq) <= config.stop_freq)  # boolean mask
+plt.plot(freq[freq_mask], config.alpha[freq_mask], marker='o')  # Use markers to see points
+plt.xlabel("Frequency (GHz)")
+plt.ylabel("alpha (Np/m)")
+plt.title("alpha vs Frequency")
+plt.grid(True)
+plt.show()
 
-#plt.plot(freq, config.alpha_windowed, marker='o')  # Use markers to see points
-#plt.xlabel("Frequency (GHz)")
-#plt.ylabel("alpha_windowed (Np/m)")
-#plt.title("alpha_windowed vs Frequency")
-#plt.grid(True)
-#plt.show()
+plt.plot(freq, config.alpha_windowed, marker='o')  # Use markers to see points
+plt.xlabel("Frequency (GHz)")
+plt.ylabel("alpha_windowed (Np/m)")
+plt.title("alpha_windowed vs Frequency")
+plt.grid(True)
+plt.show()
 
-#freq_mask = (np.abs(freq) <= config.stop_freq)  # boolean mask
-#plt.plot(freq[freq_mask], config.beta[freq_mask], marker='o')  # Use markers to see points
-#plt.xlabel("Frequency (GHz)")
-#plt.ylabel("beta (rad/m)")
-#plt.title("beta vs Frequency")
-#plt.grid(True)
-#plt.show()
+freq_mask = (np.abs(freq) <= config.stop_freq)  # boolean mask
+plt.plot(freq[freq_mask], config.beta[freq_mask], marker='o')  # Use markers to see points
+plt.xlabel("Frequency (GHz)")
+plt.ylabel("beta (rad/m)")
+plt.title("beta vs Frequency")
+plt.grid(True)
+plt.show()
 
-#freq_mask = (np.abs(freq) <= config.stop_freq)  # boolean mask
-#plt.plot(freq[freq_mask], config.velocity[freq_mask]/c, marker='o')  # Use markers to see points
-#plt.xlabel("Frequency (GHz)")
-#plt.ylabel("velocity/c")
-#plt.title("velocity/c vs frequency")
-#plt.grid(True)
-#plt.show()
+freq_mask = (np.abs(freq) <= config.stop_freq)  # boolean mask
+plt.plot(freq[freq_mask], config.velocity[freq_mask]/c, marker='o')  # Use markers to see points
+plt.xlabel("Frequency (GHz)")
+plt.ylabel("velocity/c")
+plt.title("velocity/c vs frequency")
+plt.grid(True)
+plt.show()
